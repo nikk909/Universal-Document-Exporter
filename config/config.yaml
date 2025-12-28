@@ -1,0 +1,31 @@
+# 主配置文件
+# 通用内容导出工具集 - 配置文件
+# 用于配置路径、导出参数、模板管理、验证选项等
+
+# 路径配置
+paths:
+  input_dir: "templateFile/input"        # 输入数据文件目录（JSON/CSV）
+  output_dir: "templateFile/output"      # 输出结果目录
+  template_dir: "templateFile/templates" # 模板文件目录
+  log_dir: "templateFile/output/log"     # 日志文件目录
+
+# 导出配置
+export:
+  default_format: "word"           # 默认导出格式：word/pdf/html
+  max_parallel_tasks: 4            # 批量导出最大并行任务数（避免内存溢出）
+  chunk_size: 1024                 # 大文件分块大小（KB）
+
+# 模板配置
+template:
+  default_version: "latest"         # 默认使用最新版本，或指定版本号（如 "v1"）
+  auto_increment_version: true      # 上传新模板时自动递增版本号
+
+# 校验配置
+validation:
+  check_links: false                # 是否检查文档内链接有效性（可能影响性能）
+  strict_mode: false                # 严格模式：任何错误都导致导出失败（false 时仅记录错误）
+
+# 日志配置
+logging:
+  level: "INFO"                     # 日志级别：DEBUG/INFO/WARNING/ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

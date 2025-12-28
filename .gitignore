@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+temp_charts/
+*.log
+
+# Output files (keep structure but ignore generated files)
+templateFile/output/result/
+templateFile/output/log/
+templateFile/output/problems/
+templateFile/input/*.json
+templateFile/input/*.csv
+!templateFile/input/.gitkeep
+!.gitkeep
+
+# Keep template directory structure
+!templateFile/templates/
+!templateFile/templates/**/*.docx
+!templateFile/templates/**/*.html
+!templateFile/templates/**/*.json
+
+# Test outputs
+tests/templateFile/output/
+
+# Image files (except examples)
+image/**/*.png
+image/**/*.jpg
+image/**/*.jpeg
+!image/zfvelthfn23.jpg
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+

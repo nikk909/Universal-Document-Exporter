@@ -1,0 +1,8 @@
+1、接口设计：
+所有功能通过函数暴露，输入输出严格标准化（如输入为 dict/Path，输出为 dict/ 标准化文件路径）。
+配置通过YAML 文件，避免硬编码（如 config.yaml 定义数据库连接、工具参数）。
+2、复用保障：
+无业务相关依赖，仅依赖通用库（如 pandas/requests），通过 requirements.txt 明确依赖版本。
+3、技术要求：
+编程语言：Python
+核心库：python-docx（Word 生成）、weasyprint（HTML→PDF）、jinja2（模板渲染）
