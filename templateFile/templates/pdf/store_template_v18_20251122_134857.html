@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{data.store.name}} - 商店产品目录</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm 2cm 2.5cm 2cm;
+        }
+        @page {
+            @top-center {
+                content: "{{data.store.name}} - 商店产品目录";
+                font-family: "Microsoft YaHei", Arial, sans-serif;
+                font-size: 10pt;
+                color: #666666;
+            }
+            @bottom-center {
+                content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+                font-family: "Microsoft YaHei", Arial, sans-serif;
+                font-size: 9pt;
+                color: #666666;
+            }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            line-height: 1.5;
+            color: #333333;
+            font-size: 11pt;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3pt solid #3498db;
+            padding-bottom: 10pt;
+            margin-bottom: 20pt;
+            font-size: 24pt;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22pt;
+            margin-bottom: 12pt;
+            padding-left: 8pt;
+            border-left: 4pt solid #3498db;
+            font-size: 16pt;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+        h3 {
+            color: #555555;
+            margin-top: 16pt;
+            margin-bottom: 8pt;
+            font-size: 13pt;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+        .store-info {
+            background-color: #ecf0f1;
+            padding: 15pt;
+            border-radius: 5pt;
+            margin-bottom: 20pt;
+            page-break-inside: avoid;
+        }
+        .store-info p {
+            margin: 7pt 0;
+            font-size: 11pt;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #2c3e50;
+            display: inline-block;
+            width: 100pt;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15pt 0;
+            page-break-inside: auto;
+        }
+        thead {
+            display: table-header-group;
+        }
+        tfoot {
+            display: table-footer-group;
+        }
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+        th {
+            background-color: #3498db;
+            color: #ffffff;
+            padding: 8pt;
+            text-align: left;
+            font-weight: bold;
+            font-size: 10pt;
+            border-bottom: 2pt solid #2980b9;
+        }
+        td {
+            padding: 7pt;
+            border-bottom: 1pt solid #ddd;
+            font-size: 10pt;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .product-detail {
+            background-color: #ffffff;
+            border: 1pt solid #ddd;
+            border-radius: 5pt;
+            padding: 15pt;
+            margin: 15pt 0;
+            page-break-inside: avoid;
+        }
+        .product-detail h3 {
+            color: #2980b9;
+            border-bottom: 2pt solid #3498db;
+            padding-bottom: 8pt;
+            margin-top: 0;
+        }
+        .detail-row {
+            margin: 8pt 0;
+            padding: 6pt 0;
+            border-bottom: 1pt dotted #ddd;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .features-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 8pt 0;
+        }
+        .features-list li {
+            padding: 5pt 0;
+            padding-left: 18pt;
+            position: relative;
+            font-size: 10pt;
+        }
+        .features-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 12pt;
+        }
+        .variants-table {
+            margin: 12pt 0;
+        }
+        .shipping-info {
+            background-color: #f8f9fa;
+            padding: 12pt;
+            border-radius: 5pt;
+            margin: 10pt 0;
+        }
+        .shipping-option {
+            margin: 10pt 0;
+            padding: 10pt;
+            background-color: #ffffff;
+            border-left: 3pt solid #3498db;
+            border-radius: 3pt;
+        }
+        .shipping-option strong {
+            color: #2c3e50;
+            font-size: 11pt;
+            display: block;
+            margin-bottom: 6pt;
+        }
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .in-stock {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .out-of-stock {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .rating {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        .dimensions-box {
+            display: inline-block;
+            padding: 3pt 8pt;
+            background-color: #ecf0f1;
+            border-radius: 3pt;
+            margin: 3pt 0;
+        }
+        .section-divider {
+            height: 1pt;
+            background: linear-gradient(to right, transparent, #3498db, transparent);
+            margin: 25pt 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{data.store.name}}</h1>
+    
+    <!-- 商店基本信息 -->
+    <div class="store-info">
+        <h2>一、商店基本信息</h2>
+        <p>
+            <span class="info-label">商店名称：</span>{{data.store.name}}
+        </p>
+        <p>
+            <span class="info-label">商店地址：</span>{{data.store.location}}
+        </p>
+        <h3>联系信息</h3>
+        <p>
+            <span class="info-label">联系电话：</span>{{data.store.contact.phone}}
+        </p>
+        <p>
+            <span class="info-label">邮箱地址：</span>{{data.store.contact.email}}
+        </p>
+    </div>
+    
+    <div class="section-divider"></div>
+    
+    <!-- 产品列表 -->
+    <h2>二、产品列表</h2>
+    {{table:products}}
+    
+    <div class="section-divider"></div>
+    
+    <!-- 产品详细信息 - 循环每个产品 -->
+    <h2>三、产品详细信息</h2>
+    {% for product in data.store.products %}
+    <!-- 产品基本信息 -->
+    <div class="product-detail">
+        <h3>3.1 产品基本信息 - {{product.name}}</h3>
+        <div class="detail-row">
+            <span class="info-label">产品ID：</span>{{product.id}}
+        </div>
+        <div class="detail-row">
+            <span class="info-label">产品名称：</span>{{product.name}}
+        </div>
+        <div class="detail-row">
+            <span class="info-label">产品分类：</span>{{product.category}}
+        </div>
+        <div class="detail-row">
+            <span class="info-label">产品价格：</span>
+            <span class="price">{{product.price}}</span> {{product.currency}}
+        </div>
+        <div class="detail-row">
+            <span class="info-label">库存状态：</span>
+            <span class="{% if product.inStock %}in-stock{% else %}out-of-stock{% endif %}">
+                {% if product.inStock %}有库存{% else %}缺货{% endif %}
+            </span>
+        </div>
+    </div>
+    
+    <!-- 评分信息 -->
+    <div class="product-detail">
+        <h3>3.2 评分信息</h3>
+        <div class="detail-row">
+            <span class="info-label">平均评分：</span>
+            <span class="rating">{{product.ratings.average}}</span>
+        </div>
+        <div class="detail-row">
+            <span class="info-label">评价总数：</span>{{product.ratings.totalReviews}} 条评价
+        </div>
+    </div>
+    
+    <!-- 产品详情 -->
+    <div class="product-detail">
+        <h3>3.3 产品详情</h3>
+        {% if product.details.color %}
+        <div class="detail-row">
+            <span class="info-label">颜色：</span>{{product.details.color}}
+        </div>
+        {% endif %}
+        {% if product.details.material %}
+        <div class="detail-row">
+            <span class="info-label">材质：</span>{{product.details.material}}
+        </div>
+        {% endif %}
+        <div class="detail-row">
+            <span class="info-label">重量：</span>{{product.details.weight}}
+        </div>
+    </div>
+    
+    <!-- 尺寸信息 -->
+    <div class="product-detail">
+        <h3>3.4 尺寸信息</h3>
+        <div class="detail-row">
+            <span class="info-label">长度：</span>
+            <span class="dimensions-box">{{product.details.dimensions.length}}</span>
+        </div>
+        <div class="detail-row">
+            <span class="info-label">宽度：</span>
+            <span class="dimensions-box">{{product.details.dimensions.width}}</span>
+        </div>
+        <div class="detail-row">
+            <span class="info-label">高度：</span>
+            <span class="dimensions-box">{{product.details.dimensions.height}}</span>
+        </div>
+        <div class="detail-row">
+            <span class="info-label">尺寸规格：</span>
+            <span class="dimensions-box">
+                {{product.details.dimensions.length}} × 
+                {{product.details.dimensions.width}} × 
+                {{product.details.dimensions.height}}
+            </span>
+        </div>
+    </div>
+    
+    <!-- 特色功能 -->
+    <div class="product-detail">
+        <h3>3.5 特色功能</h3>
+        <ul class="features-list">
+            {% for feature in product.details.features %}
+            <li>{{feature}}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <!-- 产品变体 -->
+    <div class="product-detail">
+        <h3>3.6 产品变体</h3>
+        <table class="variants-table">
+            <thead>
+                <tr>
+                    <th>颜色</th>
+                    <th>价格</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for variant in product.variants %}
+                <tr>
+                    <td>{{variant.color}}</td>
+                    <td class="price">{{variant.price}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- 配送选项 -->
+    <div class="product-detail">
+        <h3>3.7 配送选项</h3>
+        <div class="shipping-info">
+            <div class="shipping-option">
+                <strong>标准配送</strong>
+                费用：<span class="price">{{product.shipping.standard.cost}}</span><br>
+                配送时间：{{product.shipping.standard.deliveryTime}}
+            </div>
+            <div class="shipping-option">
+                <strong>快递配送</strong>
+                费用：<span class="price">{{product.shipping.express.cost}}</span><br>
+                配送时间：{{product.shipping.express.deliveryTime}}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>

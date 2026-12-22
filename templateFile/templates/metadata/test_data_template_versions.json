@@ -1,0 +1,13 @@
+{
+  "template_name": "test_data_template",
+  "current_version": 1,
+  "versions": [
+    {
+      "version": 1,
+      "timestamp": "20251122_205823",
+      "file_path": "word\\test_data_template_v1_20251122_205823.docx",
+      "change_log": "商店数据模板 - 支持 Handlebars 语法",
+      "created_at": "2025-11-22 20:58:23"
+    }
+  ]
+}

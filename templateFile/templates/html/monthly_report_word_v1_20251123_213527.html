@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ document.title if document else '月度报表' }}</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #333;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 24pt;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1f4e78;
+        }
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #1f4e78;
+            border-bottom: 2px solid #4472c4;
+            padding-bottom: 5px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 11pt;
+        }
+        table thead {
+            background-color: #4472c4;
+            color: #fff;
+        }
+        table th {
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #4472c4;
+        }
+        table td {
+            padding: 8px 10px;
+            border: 1px solid #d0d0d0;
+            background-color: #fff;
+        }
+        table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .image-container img {
+            border: 1px solid #ccc;
+            margin: 5px;
+        }
+        .footer {
+            text-align: right;
+            font-size: 10pt;
+            color: #666;
+            margin-top: 40px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    {# 文档标题和日期 #}
+    <h1>{{ document.title if document else '月度报表' }}</h1>
+    
+    {% if document and document.date %}
+    <p style="text-align: center; color: #666;">报告日期：{{ document.date }}</p>
+    {% endif %}
+
+    {# 表格部分：部门销售数据，支持合并 #}
+    {% if table_data %}
+    <h2>部门销售汇总</h2>
+    <table border="1" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th>部门</th>
+                <th>销售额 (元)</th>
+                <th>增长率</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% set merge_config = table_merge.merge_rows[0] if table_merge and table_merge.merge_rows else None %}
+            {% for item in table_data %}
+            <tr>
+                {% set row_idx = loop.index0 %}
+                {% if merge_config and merge_config.start_col == 0 %}
+                    {# 合并第一列（部门列） #}
+                    {% if row_idx == merge_config.start_row %}
+                        {# 起始行，添加rowspan #}
+                        <td rowspan="{{ merge_config.end_row - merge_config.start_row + 1 }}" style="background-color: #f0f0f0; vertical-align: middle;">
+                            {{ item.部门 }}
+                        </td>
+                    {% elif row_idx > merge_config.start_row and row_idx <= merge_config.end_row %}
+                        {# 被合并的行，跳过第一列的单元格 #}
+                    {% else %}
+                        {# 不在合并范围内的行，正常显示 #}
+                        <td>{{ item.部门 }}</td>
+                    {% endif %}
+                {% else %}
+                    {# 没有合并配置或合并的不是第一列，正常显示 #}
+                    <td>{{ item.部门 }}</td>
+                {% endif %}
+                <td>{{ "{:,.0f}".format(item.销售额) if item.销售额 is number else item.销售额 }}</td>
+                <td>{{ "%.1f%%" | format(item.增长率 * 100) if item.增长率 is number else item.增长率 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {# 图表部分：销售趋势线图（用表格模拟数据点，便于Word渲染） #}
+    {% if chart_data %}
+    <h2>{{ chart_data.title }}</h2>
+    <p>X轴：{{ chart_data.x_label }} | Y轴：{{ chart_data.y_label }}</p>
+    <table border="1" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th>{{ chart_data.x_label }}</th>
+                {% for series in chart_data.series %}
+                <th>{{ series.name }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% if chart_data.labels and chart_data.series %}
+                {% for i in range(chart_data.labels|length) %}
+                <tr>
+                    <td>{{ chart_data.labels[i] }}</td>
+                    {% for series in chart_data.series %}
+                        {% if series.points and i < series.points|length %}
+                        <td>{{ "{:,.0f}".format(series.points[i]) }}</td>
+                        {% else %}
+                        <td>-</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+    <p style="color: #666; font-style: italic;">注：以上数据可用于生成线图，显示本月销售趋势上升。</p>
+    {% endif %}
+
+    {# 图像部分 #}
+    {% if images %}
+    <h2>附件图像</h2>
+    {% for img in images %}
+    <div class="image-container">
+        {# 使用process_image_src函数处理图片源 #}
+        {% set img_src = process_image_src(img.src) %}
+        <img src="{{ img_src }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" style="border: 1px solid #ccc;">
+        <p>{{ img.alt }}</p>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="footer">
+        <p>报告生成于 {{ now() }}</p>
+    </div>
+</body>
+</html>

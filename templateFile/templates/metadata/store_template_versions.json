@@ -1,0 +1,195 @@
+{
+  "template_name": "store_template",
+  "current_version": 27,
+  "versions": [
+    {
+      "version": 1,
+      "timestamp": "20251122_080731",
+      "file_path": "word\\store_template_v1_20251122_080731.docx",
+      "change_log": "基于 sample-1.json 创建的商店模板 - Word 版本",
+      "created_at": "2025-11-22 08:07:31"
+    },
+    {
+      "version": 2,
+      "timestamp": "20251122_080731",
+      "file_path": "html\\store_template_v2_20251122_080731.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - HTML 版本",
+      "created_at": "2025-11-22 08:07:31"
+    },
+    {
+      "version": 3,
+      "timestamp": "20251122_080731",
+      "file_path": "pdf\\store_template_v3_20251122_080731.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - PDF 版本",
+      "created_at": "2025-11-22 08:07:31"
+    },
+    {
+      "version": 4,
+      "timestamp": "20251122_080851",
+      "file_path": "word\\store_template_v4_20251122_080851.docx",
+      "change_log": "基于 sample-1.json 创建的商店模板 - Word 版本",
+      "created_at": "2025-11-22 08:08:51"
+    },
+    {
+      "version": 5,
+      "timestamp": "20251122_080851",
+      "file_path": "html\\store_template_v5_20251122_080851.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - HTML 版本",
+      "created_at": "2025-11-22 08:08:51"
+    },
+    {
+      "version": 6,
+      "timestamp": "20251122_080851",
+      "file_path": "pdf\\store_template_v6_20251122_080851.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - PDF 版本",
+      "created_at": "2025-11-22 08:08:51"
+    },
+    {
+      "version": 7,
+      "timestamp": "20251122_080954",
+      "file_path": "word\\store_template_v7_20251122_080954.docx",
+      "change_log": "基于 sample-1.json 创建的商店模板 - Word 版本",
+      "created_at": "2025-11-22 08:09:54"
+    },
+    {
+      "version": 8,
+      "timestamp": "20251122_080954",
+      "file_path": "html\\store_template_v8_20251122_080954.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - HTML 版本",
+      "created_at": "2025-11-22 08:09:54"
+    },
+    {
+      "version": 9,
+      "timestamp": "20251122_080954",
+      "file_path": "pdf\\store_template_v9_20251122_080954.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - PDF 版本",
+      "created_at": "2025-11-22 08:09:54"
+    },
+    {
+      "version": 10,
+      "timestamp": "20251122_082135",
+      "file_path": "word\\store_template_v10_20251122_082135.docx",
+      "change_log": "基于 sample-1.json 创建的商店模板 - Word 版本",
+      "created_at": "2025-11-22 08:21:35"
+    },
+    {
+      "version": 11,
+      "timestamp": "20251122_082135",
+      "file_path": "html\\store_template_v11_20251122_082135.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - HTML 版本",
+      "created_at": "2025-11-22 08:21:35"
+    },
+    {
+      "version": 12,
+      "timestamp": "20251122_082135",
+      "file_path": "pdf\\store_template_v12_20251122_082135.html",
+      "change_log": "基于 sample-1.json 创建的商店模板 - PDF 版本",
+      "created_at": "2025-11-22 08:21:35"
+    },
+    {
+      "version": 13,
+      "timestamp": "20251122_134808",
+      "file_path": "word\\store_template_v13_20251122_134808.docx",
+      "change_log": "上传 WORD 格式模板",
+      "created_at": "2025-11-22 13:48:08"
+    },
+    {
+      "version": 14,
+      "timestamp": "20251122_134808",
+      "file_path": "html\\store_template_v14_20251122_134808.html",
+      "change_log": "上传 HTML 格式模板",
+      "created_at": "2025-11-22 13:48:08"
+    },
+    {
+      "version": 15,
+      "timestamp": "20251122_134808",
+      "file_path": "pdf\\store_template_v15_20251122_134808.html",
+      "change_log": "上传 PDF 格式模板",
+      "created_at": "2025-11-22 13:48:08"
+    },
+    {
+      "version": 16,
+      "timestamp": "20251122_134857",
+      "file_path": "word\\store_template_v16_20251122_134857.docx",
+      "change_log": "上传 WORD 格式模板",
+      "created_at": "2025-11-22 13:48:57"
+    },
+    {
+      "version": 17,
+      "timestamp": "20251122_134857",
+      "file_path": "html\\store_template_v17_20251122_134857.html",
+      "change_log": "上传 HTML 格式模板",
+      "created_at": "2025-11-22 13:48:57"
+    },
+    {
+      "version": 18,
+      "timestamp": "20251122_134857",
+      "file_path": "pdf\\store_template_v18_20251122_134857.html",
+      "change_log": "上传 PDF 格式模板",
+      "created_at": "2025-11-22 13:48:57"
+    },
+    {
+      "version": 19,
+      "timestamp": "20251122_140211",
+      "file_path": "word\\store_template_v19_20251122_140211.docx",
+      "change_log": "Word 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:02:11"
+    },
+    {
+      "version": 20,
+      "timestamp": "20251122_140211",
+      "file_path": "html\\store_template_v20_20251122_140211.html",
+      "change_log": "HTML 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:02:11"
+    },
+    {
+      "version": 21,
+      "timestamp": "20251122_140211",
+      "file_path": "pdf\\store_template_v21_20251122_140211.html",
+      "change_log": "PDF 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:02:11"
+    },
+    {
+      "version": 22,
+      "timestamp": "20251122_140232",
+      "file_path": "word\\store_template_v22_20251122_140232.docx",
+      "change_log": "Word 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:02:32"
+    },
+    {
+      "version": 23,
+      "timestamp": "20251122_140232",
+      "file_path": "html\\store_template_v23_20251122_140232.html",
+      "change_log": "HTML 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:02:32"
+    },
+    {
+      "version": 24,
+      "timestamp": "20251122_140232",
+      "file_path": "pdf\\store_template_v24_20251122_140232.html",
+      "change_log": "PDF 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:02:32"
+    },
+    {
+      "version": 25,
+      "timestamp": "20251122_140318",
+      "file_path": "word\\store_template_v25_20251122_140318.docx",
+      "change_log": "Word 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:03:18"
+    },
+    {
+      "version": 26,
+      "timestamp": "20251122_140318",
+      "file_path": "html\\store_template_v26_20251122_140318.html",
+      "change_log": "HTML 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:03:18"
+    },
+    {
+      "version": 27,
+      "timestamp": "20251122_140318",
+      "file_path": "pdf\\store_template_v27_20251122_140318.html",
+      "change_log": "PDF 模板 - 电商零售场景",
+      "created_at": "2025-11-22 14:03:18"
+    }
+  ]
+}

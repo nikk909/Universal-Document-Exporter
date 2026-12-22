@@ -1,0 +1,48 @@
+{
+  "template_name": "store_catalog",
+  "current_version": 6,
+  "versions": [
+    {
+      "version": 1,
+      "timestamp": "20251122_083626",
+      "file_path": "word\\store_catalog_v1_20251122_083626.docx",
+      "change_log": "商店产品目录 Word 模板 - 包含标题和产品表格",
+      "created_at": "2025-11-22 08:36:26"
+    },
+    {
+      "version": 2,
+      "timestamp": "20251122_083626",
+      "file_path": "html\\store_catalog_v2_20251122_083626.html",
+      "change_log": "商店产品目录 HTML 模板 - 美观的网页样式",
+      "created_at": "2025-11-22 08:36:26"
+    },
+    {
+      "version": 3,
+      "timestamp": "20251122_083626",
+      "file_path": "pdf\\store_catalog_v3_20251122_083626.html",
+      "change_log": "商店产品目录 PDF 模板 - 适合打印的样式",
+      "created_at": "2025-11-22 08:36:26"
+    },
+    {
+      "version": 4,
+      "timestamp": "20251122_083706",
+      "file_path": "word\\store_catalog_v4_20251122_083706.docx",
+      "change_log": "商店产品目录 Word 模板 - 包含标题和产品表格",
+      "created_at": "2025-11-22 08:37:06"
+    },
+    {
+      "version": 5,
+      "timestamp": "20251122_083706",
+      "file_path": "html\\store_catalog_v5_20251122_083706.html",
+      "change_log": "商店产品目录 HTML 模板 - 美观的网页样式",
+      "created_at": "2025-11-22 08:37:06"
+    },
+    {
+      "version": 6,
+      "timestamp": "20251122_083706",
+      "file_path": "pdf\\store_catalog_v6_20251122_083706.html",
+      "change_log": "商店产品目录 PDF 模板 - 适合打印的样式",
+      "created_at": "2025-11-22 08:37:06"
+    }
+  ]
+}

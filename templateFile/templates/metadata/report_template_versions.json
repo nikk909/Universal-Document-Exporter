@@ -1,0 +1,83 @@
+{
+  "template_name": "report_template",
+  "current_version": 11,
+  "versions": [
+    {
+      "version": 1,
+      "timestamp": "20251122_073251",
+      "file_path": "word\\report_template_v1_20251122_073251.docx",
+      "change_log": "初始版本 - 包含标题、内容、表格、图表、图片占位符",
+      "created_at": "2025-11-22 07:32:51"
+    },
+    {
+      "version": 2,
+      "timestamp": "20251122_073251",
+      "file_path": "html\\report_template_v2_20251122_073251.html",
+      "change_log": "HTML 版本 - 用于 PDF 生成",
+      "created_at": "2025-11-22 07:32:51"
+    },
+    {
+      "version": 3,
+      "timestamp": "20251122_073252",
+      "file_path": "word\\report_template_v3_20251122_073252.docx",
+      "change_log": "版本更新 - 优化样式和布局",
+      "created_at": "2025-11-22 07:32:52"
+    },
+    {
+      "version": 4,
+      "timestamp": "20251122_075051",
+      "file_path": "word\\report_template_v4_20251122_075051.docx",
+      "change_log": "初始版本 - 包含标题、内容、表格、图表、图片占位符",
+      "created_at": "2025-11-22 07:50:51"
+    },
+    {
+      "version": 5,
+      "timestamp": "20251122_075051",
+      "file_path": "html\\report_template_v5_20251122_075051.html",
+      "change_log": "HTML 模板 - 用于 HTML 输出",
+      "created_at": "2025-11-22 07:50:51"
+    },
+    {
+      "version": 6,
+      "timestamp": "20251122_075051",
+      "file_path": "pdf\\report_template_v6_20251122_075051.html",
+      "change_log": "PDF 模板 - 用于 PDF 输出",
+      "created_at": "2025-11-22 07:50:51"
+    },
+    {
+      "version": 7,
+      "timestamp": "20251122_075052",
+      "file_path": "word\\report_template_v7_20251122_075052.docx",
+      "change_log": "版本更新 - 优化样式和布局",
+      "created_at": "2025-11-22 07:50:52"
+    },
+    {
+      "version": 8,
+      "timestamp": "20251122_075114",
+      "file_path": "word\\report_template_v8_20251122_075114.docx",
+      "change_log": "初始版本 - 包含标题、内容、表格、图表、图片占位符",
+      "created_at": "2025-11-22 07:51:14"
+    },
+    {
+      "version": 9,
+      "timestamp": "20251122_075114",
+      "file_path": "html\\report_template_v9_20251122_075114.html",
+      "change_log": "HTML 模板 - 用于 HTML 输出",
+      "created_at": "2025-11-22 07:51:14"
+    },
+    {
+      "version": 10,
+      "timestamp": "20251122_075114",
+      "file_path": "pdf\\report_template_v10_20251122_075114.html",
+      "change_log": "PDF 模板 - 用于 PDF 输出",
+      "created_at": "2025-11-22 07:51:14"
+    },
+    {
+      "version": 11,
+      "timestamp": "20251122_075115",
+      "file_path": "word\\report_template_v11_20251122_075115.docx",
+      "change_log": "版本更新 - 优化样式和布局",
+      "created_at": "2025-11-22 07:51:15"
+    }
+  ]
+}

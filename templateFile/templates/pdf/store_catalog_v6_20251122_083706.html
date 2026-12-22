@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 24pt;
+            margin-bottom: 20pt;
+            padding-bottom: 10pt;
+            border-bottom: 3pt solid #3498db;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30pt;
+            margin-bottom: 15pt;
+            padding-left: 10pt;
+            border-left: 4pt solid #3498db;
+            font-size: 18pt;
+        }
+        .intro {
+            margin: 20pt 0;
+            padding: 15pt;
+            background: #ecf0f1;
+            border-radius: 5pt;
+            border-left: 4pt solid #3498db;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20pt 0;
+            page-break-inside: auto;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 10pt;
+            text-align: left;
+            font-weight: bold;
+            font-size: 11pt;
+        }
+        td {
+            padding: 8pt 10pt;
+            border-bottom: 1pt solid #ddd;
+            font-size: 10pt;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .footer {
+            margin-top: 30pt;
+            padding: 15pt;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            font-size: 9pt;
+        }
+        .note {
+            margin: 15pt 0;
+            padding: 10pt;
+            background: #fff3cd;
+            border-left: 4pt solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{title}}</h1>
+    
+    <div class="intro">
+        <p>本报告包含商店基本信息和完整的产品目录。所有产品信息均为最新数据。</p>
+    </div>
+    
+    <h2>产品目录</h2>
+    {{table:products}}
+    
+    <div class="note">
+        <strong>备注：</strong>更多详细信息请访问我们的网站或联系客服。产品价格可能会有变动。
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2024 商店产品目录</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>商店数据正式报告</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm 2cm;
+            @top-center {
+                content: "商店数据正式报告";
+                font-size: 10pt;
+                color: #666;
+            }
+            @bottom-center {
+                content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+        body {
+            font-family: "SimSun", "Times New Roman", serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #333;
+        }
+        .report-header {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .report-title {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .report-subtitle {
+            font-size: 12pt;
+            color: #666;
+        }
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+            margin-bottom: 15px;
+            margin-top: 20px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .info-table th,
+        .info-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .info-table th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+            width: 25%;
+        }
+        .info-table td {
+            background-color: #f9f9f9;
+        }
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 10pt;
+        }
+        .products-table th,
+        .products-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .products-table th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+        .products-table tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        .product-detail {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .product-header-row {
+            background: #ecf0f1;
+            font-weight: bold;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .detail-item {
+            padding: 8px;
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #666;
+            font-size: 9pt;
+        }
+        .detail-value {
+            color: #333;
+            margin-top: 3px;
+        }
+        .footer-note {
+            margin-top: 30px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            font-size: 10pt;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="report-title">商店数据正式报告</div>
+        <div class="report-subtitle">Store Data Official Report</div>
+    </div>
+    
+    <!-- 商店基本信息 -->
+    <div class="section">
+        <div class="section-title">一、商店基本信息</div>
+        <table class="info-table">
+            <tr>
+                <th>字段名称</th>
+                <th>字段值</th>
+                <th>数据类型</th>
+                <th>说明备注</th>
+            </tr>
+            <tr>
+                <td>商店名称</td>
+                <td>{{store.name}}</td>
+                <td>String</td>
+                <td>商店的注册名称</td>
+            </tr>
+            <tr>
+                <td>商店地址</td>
+                <td>{{store.location}}</td>
+                <td>String</td>
+                <td>商店的完整物理地址</td>
+            </tr>
+            <tr>
+                <td>联系电话</td>
+                <td>{{store.contact.phone}}</td>
+                <td>String</td>
+                <td>商店官方联系电话</td>
+            </tr>
+            <tr>
+                <td>联系邮箱</td>
+                <td>{{store.contact.email}}</td>
+                <td>String</td>
+                <td>商店官方联系邮箱</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- 产品数据 -->
+    <div class="section">
+        <div class="section-title">二、产品详细信息</div>
+        <p style="margin-bottom: 15px;">本报告包含 <strong>{{products_count}}</strong> 个产品的完整数据信息。</p>
+        {{table:products_full}}
+    </div>
+    
+    <div class="footer-note">
+        <strong>报告说明：</strong><br>
+        1. 本报告包含商店的所有产品和相关信息<br>
+        2. 报告生成时间：{{generation_time}}<br>
+        3. 数据来源：商店管理系统数据库<br>
+        4. 本报告仅供客户内部使用，请妥善保管
+    </div>
+</body>
+</html>
